@@ -1,12 +1,10 @@
 package org.example.controller;
 
+import org.example.dto.RegisterDTO;
 import org.example.entity.User;
 import org.example.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/user")
@@ -21,5 +19,9 @@ public class UserController {
         }
         return user.getNickname();
     }
-
+//注册业务接口
+    @PostMapping("/register")
+    public String register(@RequestBody RegisterDTO registerDTO ){
+        return userService.register(registerDTO);
+    }
 }
