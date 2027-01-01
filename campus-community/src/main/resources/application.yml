@@ -1,0 +1,8 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    username: root
+    password: ${DB_PASSWORD}
+    url: jdbc:mysql://localhost:3307/campus_community
+    driver-class-name: com.mysql.cj.jdbc.Driver
